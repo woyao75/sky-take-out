@@ -11,6 +11,8 @@ import com.sky.result.Result;
 import com.sky.service.EmployeeService;
 import com.sky.utils.JwtUtil;
 import com.sky.vo.EmployeeLoginVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +25,7 @@ import java.util.Map;
 /**
  * 员工管理
  */
-@Tag(name = "员工管理")
+@Api(tags = "员工管理")
 @RestController
 @RequestMapping("/admin/employee")
 @Slf4j
@@ -41,7 +43,7 @@ public class EmployeeController {
      * @return
      */
     @PostMapping("/login")
-    @Operation(description = "员工登录")
+    @ApiOperation("员工登录")
     public Result<EmployeeLoginVO> login(@RequestBody EmployeeLoginDTO employeeLoginDTO) {
         log.info("员工登录：{}", employeeLoginDTO);
 
@@ -71,13 +73,13 @@ public class EmployeeController {
      * @return
      */
     @PostMapping("/logout")
-    @Operation(description = "员工退出")
+    @ApiOperation("员工退出")
     public Result<String> logout() {
         return Result.success();
     }
 
     @PostMapping
-    @Operation(description = "新增员工")
+    @ApiOperation("新增员工")
     public Result<Employee> save(@RequestBody EmployeeDTO employeeDTO) {
         employeeService.save(employeeDTO);
         return null;
@@ -90,7 +92,7 @@ public class EmployeeController {
      * @return
      */
     @GetMapping("/page")
-    @Operation(description = "员工分页查询")
+    @ApiOperation("员工分页查询")
     public Result<PageResult> page(EmployeePageQueryDTO employeePageQueryDTO){
         PageResult pageResult = employeeService.pageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
@@ -104,7 +106,7 @@ public class EmployeeController {
      * @return
      */
     @PostMapping("/status/{status}")
-    @Operation(description = "启用禁用员工账号")
+    @ApiOperation("启用禁用员工账号")
     public Result startOrStop(@PathVariable Integer status, Long id){
         employeeService.startOrStop(status, id);
         return Result.success();
@@ -117,7 +119,7 @@ public class EmployeeController {
      * @return
      */
     @GetMapping("{id}")
-    @Operation(description = "根据ID查询员工信息")
+    @ApiOperation("根据ID查询员工信息")
     public Result<Employee>getById(@PathVariable Long id){
         Employee employee = employeeService.getById();
         return Result.success(employee);
@@ -129,7 +131,7 @@ public class EmployeeController {
      * @return
      */
     @PutMapping
-    @Operation(description = "编辑员工信息")
+    @ApiOperation("编辑员工信息")
     public Result update(@RequestBody EmployeeDTO employeeDTO){
         Employee employee = employeeService.update(employeeDTO);
         return Result.success();
