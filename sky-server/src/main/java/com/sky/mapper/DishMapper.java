@@ -48,4 +48,11 @@ public interface DishMapper {
      */
     @Delete("delete form dish where id = #{id}")
     void deleteById(Long id);
+
+    /**
+     * 根据id修改菜品基本信息
+     * @param dish
+     */
+    @AutoFill(value = OperationType.UPDATE)
+    void updateById(Dish dish);
 }
